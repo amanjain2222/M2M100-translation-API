@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  translation-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - MODEL_NAME=facebook/m2m100_418M
