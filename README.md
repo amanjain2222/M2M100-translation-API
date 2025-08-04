@@ -14,6 +14,7 @@ A FastAPI-based multilingual translation service powered by Facebook's M2M100 tr
 ## Supported Languages
 
 The M2M100 model supports translation between many languages including:
+
 - English (en), Spanish (es), French (fr), German (de)
 - Chinese (zh), Japanese (ja), Korean (ko)
 - Arabic (ar), Hindi (hi), Portuguese (pt)
@@ -27,12 +28,14 @@ For a complete list of supported language codes, refer to the [M2M100 documentat
 ### Using Docker (Recommended)
 
 1. **Clone the repository**
+
    ```bash
    git clone <your-repo-url>
    cd translation
    ```
 
 2. **Run with Docker Compose**
+
    ```bash
    docker-compose up --build
    ```
@@ -45,6 +48,7 @@ For a complete list of supported language codes, refer to the [M2M100 documentat
 ### Local Development
 
 1. **Install dependencies**
+
    ```bash
    pip install -r requirements.txt
    ```
@@ -61,6 +65,7 @@ For a complete list of supported language codes, refer to the [M2M100 documentat
 **POST** `/translate`
 
 **Request Body:**
+
 ```json
 {
   "text": "Hello, how are you?",
@@ -70,6 +75,7 @@ For a complete list of supported language codes, refer to the [M2M100 documentat
 ```
 
 **Response:**
+
 ```json
 {
   "translation": "Hola, ¿cómo estás?"
@@ -109,16 +115,16 @@ print(response.json())
 ### Example using JavaScript
 
 ```javascript
-const response = await fetch('http://localhost:8000/translate', {
-  method: 'POST',
+const response = await fetch("http://localhost:8000/translate", {
+  method: "POST",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    text: 'Thank you very much!',
-    source_lang: 'en',
-    target_lang: 'ja'
-  })
+    text: "Thank you very much!",
+    source_lang: "en",
+    target_lang: "ja",
+  }),
 });
 
 const result = await response.json();
@@ -157,34 +163,6 @@ This API uses the M2M100 418M parameter model, which provides a good balance bet
 - **Model Caching**: The Docker image pre-downloads the model for faster startup
 - **Memory Usage**: Approximately 2GB RAM for the 418M model
 
-## Development
-
-### Adding New Features
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-### Running Tests
-
-```bash
-# Install test dependencies
-pip install pytest httpx
-
-# Run tests
-pytest
-```
-
-## API Documentation
-
-Once the server is running, you can access:
-
-- **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
-- **OpenAPI JSON**: http://localhost:8000/openapi.json
-
 ## Troubleshooting
 
 ### Common Issues
@@ -196,13 +174,10 @@ Once the server is running, you can access:
 ### Logs
 
 Check container logs for debugging:
+
 ```bash
 docker-compose logs translation-api
 ```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 

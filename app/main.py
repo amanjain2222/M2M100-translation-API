@@ -26,8 +26,8 @@ model.to(device)
 # Define the request body schema
 class TranslationRequest(BaseModel):
     text: str
-    source_lang: str  # Source language code (e.g., "en" for English)
-    target_lang: str  # Target language code (e.g., "fr" for French)
+    source_lang: str  
+    target_lang: str  
 
 # Define the response body schema
 class TranslationResponse(BaseModel):
